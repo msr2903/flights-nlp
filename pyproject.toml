@@ -1,6 +1,6 @@
 [project]
 name = "flights-nlp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Natural language flight search parser — extract structured flight data from freeform text"
 readme = "README.md"
 authors = [
