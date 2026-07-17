@@ -1,17 +1,15 @@
 [project]
 name = "flights-nlp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Natural language flight search parser — extract structured flight data from freeform text"
 readme = "README.md"
 authors = [
     { name = "Michael Stefano Rioli", email = "michaelpersonal67@gmail.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 dependencies = [
     "airportsdata>=20260315",
     "click>=8.4.2",
-    "en-core-web-sm",
-    "ja-core-news-sm",
     "janome>=0.5.0",
     "pydantic>=2.13.4",
     "spacy>=3.8.13",
@@ -29,6 +27,15 @@ dev = [
     "pytest>=9.1.1",
     "streamlit>=1.59.1",
 ]
+# spaCy models are not on PyPI; uv resolves these via [tool.uv.sources].
+# End users get them via auto-download on first parse (or `python -m spacy download`).
+models = [
+    "en-core-web-sm",
+    "ja-core-news-sm",
+]
+
+[tool.uv]
+default-groups = ["dev", "models"]
 
 [tool.uv.sources]
 en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
