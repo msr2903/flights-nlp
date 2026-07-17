@@ -27,11 +27,22 @@ logger = logging.getLogger("flights_nlp.parser")
 # ---------------------------------------------------------------------------
 @lru_cache(maxsize=2)
 def _get_nlp(lang: str):
-    """Load and cache the appropriate language model."""
-    logger.debug("Loading spaCy model for language: %s", lang)
-    if lang == "ja":
-        return spacy.load("ja_core_news_sm")
-    return spacy.load("en_core_web_sm")
+    """Load and cache the appropriate language model.
+
+    Models are downloaded automatically on first use when missing, so a plain
+    ``pip install flights-nlp`` works without PyPI-unavailable spaCy wheels.
+    """
+    model = "ja_core_news_sm" if lang == "ja" else "en_core_web_sm"
+    logger.debug("Loading spaCy model for language: %s (%s)", lang, model)
+    try:
+        return spacy.load(model)
+    except OSError:
+        logger.info("spaCy model %s not found; downloading...", model)
+        from spacy.cli import download
+
+        download(model)
+        return spacy.load(model)
+
 
 
 def preload_models(langs: list[str] = None):

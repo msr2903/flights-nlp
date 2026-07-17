@@ -16,13 +16,18 @@ A robust, Django-friendly natural language flight search query parser for Englis
 
 ## Installation
 
-Install the package via `pip` or `uv`:
+Requires **Python 3.10+**. Install via `pip` or `uv`:
 
 ```bash
 pip install flights-nlp
 ```
 
-*Note: SpaCy language pipelines (`en-core-web-sm` and `ja-core-news-sm`) will be resolved and loaded during parsing or preloading.*
+SpaCy language pipelines (`en_core_web_sm` / `ja_core_news_sm`) are downloaded automatically on first parse (or when you call `preload_models`). You can also install them manually:
+
+```bash
+python -m spacy download en_core_web_sm
+python -m spacy download ja_core_news_sm
+```
 
 ---
 
