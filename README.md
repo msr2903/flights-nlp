@@ -16,7 +16,7 @@ A robust, Django-friendly natural language flight search query parser for Englis
 
 ## Installation
 
-Requires **Python 3.10+**. Install via `pip` or `uv`:
+Requires **Python 3.9+**. Install via `pip` or `uv`:
 
 ```bash
 pip install flights-nlp

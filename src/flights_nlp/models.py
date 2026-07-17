@@ -1,5 +1,7 @@
 """Pydantic models for structured flight search queries."""
 
+from __future__ import annotations
+
 from datetime import date
 from typing import Literal
 
